@@ -1,0 +1,66 @@
+/* Environments only. Existing homepage and shared styles remain unchanged. */
+.au-env-page .subpage-hero {
+ padding-block: clamp(80px, 9vw, 140px) clamp(58px, 6.5vw, 100px);
+}
+.au-env-page .au-env-showcase {
+ border-top: 0;
+ padding-top: clamp(55px, 6vw, 94px);
+ padding-bottom: clamp(65px, 8vw, 125px);
+}
+.au-env-page .au-env-heading {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(160px, .27fr);
+ gap: clamp(20px, 5vw, 70px);
+ align-items: end;
+ margin-bottom: clamp(38px, 5vw, 74px);
+}
+.au-env-page .au-env-heading h2 { font-size: clamp(36px, 4.1vw, 65px); max-width: 900px; text-wrap: balance; }
+.au-env-page .au-env-heading > p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.au-env-page .au-env-rows { border-top: 1px solid var(--line-strong); }
+.au-env-page .au-env-row {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+ gap: clamp(22px, 5vw, 76px);
+ align-items: center;
+ min-width: 0;
+ padding: clamp(30px, 4vw, 65px) 0;
+ border-bottom: 1px solid var(--line);
+ scroll-margin-top: 24px;
+}
+.au-env-page .au-env-row:nth-child(even) { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); }
+.au-env-page .au-env-row:nth-child(even) .au-env-figure { grid-column: 1; grid-row: 1; }
+.au-env-page .au-env-row:nth-child(even) .au-env-copy { grid-column: 2; grid-row: 1; }
+.au-env-page .au-env-copy { min-width: 0; padding-block: 12px; }
+.au-env-page .au-env-number { margin: 0 0 23px; color: #91918d; font-size: 10px; line-height: 1.55; letter-spacing: .16em; }
+.au-env-page .au-env-copy h3 { margin: 0; font-size: clamp(30px, 3.3vw, 54px); font-weight: 490; letter-spacing: -.045em; line-height: 1.05; text-wrap: balance; }
+.au-env-page .au-env-description { color: var(--muted); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.65; margin: 22px 0 0; max-width: 440px; }
+.au-env-page .au-env-secondary { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 22px; max-width: 440px; }
+.au-env-page .au-env-secondary h4 { font-size: 18px; font-weight: 500; margin: 0 0 9px; letter-spacing: -.015em; }
+.au-env-page .au-env-secondary p { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0; }
+.au-env-page .au-env-figure { margin: 0; min-width: 0; }
+.au-env-page .au-env-media { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #000; display: grid; place-items: center; }
+.au-env-page .au-env-media video { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; background: #000; grid-area: 1 / 1; }
+.au-env-page .au-env-media-index { position: absolute; top: 12px; left: 0; color: #82827e; font-size: 9px; letter-spacing: .15em; pointer-events: none; }
+.au-env-page .au-env-unavailable { position: absolute; color: var(--muted); font-size: 12px; margin: 0; }
+.au-env-page .au-env-figure figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 13px 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; }
+.au-env-page .au-env-motion { background: transparent; border: 1px solid var(--line-strong); padding: 7px 10px; font-size: 10px; color: var(--text); cursor: pointer; min-height: 32px; }
+.au-env-page .au-env-motion:hover { border-color: var(--text); }
+.au-env-page .au-env-motion:disabled { opacity: .5; cursor: default; }
+.au-env-page .au-env-motion[hidden], .au-env-page .au-env-unavailable[hidden] { display: none; }
+.au-env-page .physical-ai { padding-block: clamp(64px, 7vw, 120px); }
+@media (max-width: 1080px) {
+ .au-env-page .au-env-heading { grid-template-columns: 1fr; gap: 20px; }
+ .au-env-page .au-env-heading > p { max-width: 560px; }
+ .au-env-page .au-env-row { gap: 30px; }
+}
+@media (max-width: 700px) {
+ .au-env-page .subpage-hero { padding-block: 72px 58px; }
+ .au-env-page .au-env-showcase .section-index { margin-bottom: 25px; }
+ .au-env-page .au-env-row, .au-env-page .au-env-row:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px 0 35px; }
+ .au-env-page .au-env-row:nth-child(even) .au-env-copy { grid-column: 1; grid-row: 1; }
+ .au-env-page .au-env-row:nth-child(even) .au-env-figure { grid-column: 1; grid-row: 2; }
+ .au-env-page .au-env-copy { padding-block: 0; }
+ .au-env-page .au-env-number { margin-bottom: 12px; }
+ .au-env-page .au-env-description { margin-top: 15px; }
+ .au-env-page .au-env-media-index { top: 6px; }
+}

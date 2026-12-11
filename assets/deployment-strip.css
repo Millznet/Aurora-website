@@ -1,0 +1,626 @@
+/*
+ * Homepage deployment environment strip.
+ * Normal document flow only.
+ * No APD, sticky, hero, or Explore behavior is modified here.
+ */
+
+.deployment-strip {
+  position: relative;
+  z-index: 2;
+
+  padding:
+    clamp(46px, 6vw, 78px)
+    max(
+      var(--page-pad),
+      calc((100vw - var(--max)) / 2 + var(--page-pad))
+    );
+
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  background: #000;
+}
+
+.deployment-strip__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+  align-items: end;
+  gap: clamp(28px, 5vw, 90px);
+
+  margin-bottom: clamp(30px, 4vw, 48px);
+}
+
+.deployment-strip__eyebrow {
+  margin: 0 0 13px;
+
+  color: #696a66;
+
+  font-size: 8px;
+  line-height: 1.4;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.deployment-strip h2 {
+  margin: 0;
+
+  color: #efefeb;
+
+  font-size: clamp(30px, 3vw, 48px);
+  font-weight: 510;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.deployment-strip__intro {
+  max-width: 440px;
+  margin: 0 0 2px auto;
+
+  color: #858681;
+
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.deployment-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.deployment-slot {
+  min-width: 0;
+  margin: 0;
+
+  border-right: 1px solid var(--line);
+}
+
+.deployment-slot:last-child {
+  border-right: 0;
+}
+
+.deployment-slot__media {
+  position: relative;
+
+  overflow: hidden;
+
+  aspect-ratio: 1.2 / 1;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.018),
+      transparent 22%,
+      transparent 78%,
+      rgba(255,255,255,.012)
+    ),
+    #000;
+}
+
+.deployment-slot__media::before,
+.deployment-slot__media::after {
+  content: "";
+
+  position: absolute;
+
+  pointer-events: none;
+}
+
+.deployment-slot__media::before {
+  top: 50%;
+  left: 14%;
+
+  width: 72%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.08),
+      transparent
+    );
+}
+
+.deployment-slot__media::after {
+  top: 14%;
+  bottom: 14%;
+  left: 50%;
+
+  width: 1px;
+
+  background:
+    linear-gradient(
+      180deg,
+      transparent,
+      rgba(255,255,255,.06),
+      transparent
+    );
+}
+
+.deployment-slot__index {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+
+  color: #565752;
+
+  font-size: 7px;
+  line-height: 1;
+  letter-spacing: .16em;
+}
+
+.deployment-slot__placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  color: #444540;
+
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.deployment-slot__cross {
+  position: absolute;
+
+  width: 13px;
+  height: 13px;
+
+  opacity: .33;
+}
+
+.deployment-slot__cross::before,
+.deployment-slot__cross::after {
+  content: "";
+
+  position: absolute;
+
+  background: #777873;
+}
+
+.deployment-slot__cross::before {
+  top: 6px;
+  left: 0;
+
+  width: 13px;
+  height: 1px;
+}
+
+.deployment-slot__cross::after {
+  top: 0;
+  left: 6px;
+
+  width: 1px;
+  height: 13px;
+}
+
+.deployment-slot__cross--a {
+  top: 15px;
+  right: 16px;
+}
+
+.deployment-slot__cross--b {
+  right: 16px;
+  bottom: 15px;
+}
+
+.deployment-slot__copy {
+  min-height: 82px;
+
+  padding: 17px 16px 18px;
+
+  border-top: 1px solid var(--line);
+}
+
+.deployment-slot__copy > span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #d4d4cf;
+
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.deployment-slot__copy p {
+  margin: 0;
+
+  color: #6f706c;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .deployment-strip__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .deployment-slot:nth-child(2) {
+    border-right: 0;
+  }
+
+  .deployment-slot:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* Allow heading and description to stack at tablet widths.
+   Keep the existing two-column deployment gallery. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .deployment-strip__head {
+    grid-template-columns: 1fr;
+  }
+
+  .deployment-strip__intro {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .deployment-strip__head {
+    grid-template-columns: 1fr;
+  }
+
+  .deployment-strip__intro {
+    margin-left: 0;
+  }
+
+  .deployment-strip__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .deployment-slot,
+  .deployment-slot:nth-child(2) {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .deployment-slot:last-child {
+    border-bottom: 0;
+  }
+
+  .deployment-slot__media {
+    aspect-ratio: 1.45 / 1;
+  }
+}
+
+/* MAELVYR_DEPLOYMENT_HOVER_V1
+ *
+ * Fixed four-slot geometry.
+ * Only the media/model scales.
+ * No layout reflow.
+ */
+
+.deployment-slot {
+  transition:
+    opacity 260ms ease,
+    background-color 260ms ease;
+}
+
+.deployment-slot__media {
+  isolation: isolate;
+}
+
+/*
+ * Current placeholder gets a restrained response now.
+ * When real assets are inserted, img/video/canvas/.deployment-slot__asset
+ * receive the full 1.25x model zoom.
+ */
+.deployment-slot__placeholder {
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center;
+  transition:
+    transform 280ms cubic-bezier(.2,.75,.2,1),
+    color 220ms ease,
+    opacity 220ms ease;
+}
+
+.deployment-slot__media > img,
+.deployment-slot__media > video,
+.deployment-slot__media > canvas,
+.deployment-slot__media > .deployment-slot__asset {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  transform: scale(1);
+  transform-origin: center;
+
+  transition:
+    transform 300ms cubic-bezier(.2,.75,.2,1),
+    opacity 220ms ease;
+
+  will-change: transform;
+}
+
+.deployment-slot__copy,
+.deployment-slot__copy > span,
+.deployment-slot__copy p {
+  transition:
+    color 220ms ease,
+    border-color 220ms ease,
+    opacity 220ms ease;
+}
+
+/* Slightly quiet the siblings when the gallery is being explored. */
+@media (hover: hover) and (pointer: fine) {
+
+  .deployment-strip__grid:hover .deployment-slot {
+    opacity: .68;
+  }
+
+  .deployment-strip__grid:hover .deployment-slot:hover {
+    opacity: 1;
+  }
+
+  .deployment-slot:hover .deployment-slot__media > img,
+  .deployment-slot:hover .deployment-slot__media > video,
+  .deployment-slot:hover .deployment-slot__media > canvas,
+  .deployment-slot:hover .deployment-slot__media > .deployment-slot__asset {
+    transform: scale(1.25);
+  }
+
+  /*
+   * Placeholder preview only.
+   * Much subtler than the real model zoom.
+   */
+  .deployment-slot:hover .deployment-slot__placeholder {
+    transform: translate(-50%, -50%) scale(1.08);
+    color: #8d8e89;
+  }
+
+  .deployment-slot:hover .deployment-slot__copy > span {
+    color: #f1f1ed;
+  }
+
+  .deployment-slot:hover .deployment-slot__copy p {
+    color: #9b9c97;
+  }
+
+  .deployment-slot:hover .deployment-slot__media {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255,255,255,.027),
+        transparent 24%,
+        transparent 76%,
+        rgba(255,255,255,.018)
+      ),
+      #000;
+  }
+}
+
+/* No fake hover zoom on touch devices. */
+@media (hover: none) {
+  .deployment-slot__media > img,
+  .deployment-slot__media > video,
+  .deployment-slot__media > canvas,
+  .deployment-slot__media > .deployment-slot__asset {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deployment-slot,
+  .deployment-slot__placeholder,
+  .deployment-slot__media > img,
+  .deployment-slot__media > video,
+  .deployment-slot__media > canvas,
+  .deployment-slot__media > .deployment-slot__asset,
+  .deployment-slot__copy,
+  .deployment-slot__copy > span,
+  .deployment-slot__copy p {
+    transition: none !important;
+  }
+}
+
+/* MAELVYR_DEPLOYMENT_HOVER_V1_END */
+
+/* MAELVYR_DEPLOYMENT_WHOLE_TILE_HOVER_V2
+ *
+ * Hover enlarges the complete deployment tile:
+ * media + frame + title + supporting copy.
+ */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .deployment-slot {
+    position: relative;
+    z-index: 1;
+
+    transform: scale(1);
+    transform-origin: center center;
+
+    background: #000;
+
+    transition:
+      transform 300ms cubic-bezier(.2,.75,.2,1),
+      opacity 240ms ease,
+      background-color 240ms ease,
+      box-shadow 300ms ease;
+
+    will-change: transform;
+  }
+
+  /* Keep edge cards expanding inward instead of off-screen. */
+  .deployment-slot:first-child {
+    transform-origin: left center;
+  }
+
+  .deployment-slot:last-child {
+    transform-origin: right center;
+  }
+
+  .deployment-strip__grid:hover .deployment-slot {
+    opacity: .62;
+  }
+
+  .deployment-strip__grid:hover .deployment-slot:hover {
+    z-index: 10;
+
+    opacity: 1;
+
+    transform: scale(1.18);
+
+    background: #000;
+
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.16),
+      0 24px 70px rgba(0,0,0,.72);
+  }
+
+  /*
+   * Disable the previous media-only zoom.
+   * The whole tile now performs the enlargement.
+   */
+  .deployment-slot:hover .deployment-slot__media > img,
+  .deployment-slot:hover .deployment-slot__media > video,
+  .deployment-slot:hover .deployment-slot__media > canvas,
+  .deployment-slot:hover .deployment-slot__media > .deployment-slot__asset {
+    transform: scale(1);
+  }
+
+  .deployment-slot:hover .deployment-slot__placeholder {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .deployment-slot:hover .deployment-slot__copy > span {
+    color: #f2f2ee;
+  }
+
+  .deployment-slot:hover .deployment-slot__copy p {
+    color: #aaaBA6;
+  }
+
+  .deployment-slot:hover .deployment-slot__index {
+    color: #92938e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deployment-slot {
+    transition: none !important;
+  }
+}
+
+/* MAELVYR_DEPLOYMENT_WHOLE_TILE_HOVER_V2_END */
+
+
+/* DEPLOYMENT_SERVER_SLOT_V1_BEGIN */
+.deployment-slot__media--video {
+  overflow: hidden;
+  background: #000;
+}
+
+.deployment-slot__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.deployment-slot__media--video .deployment-slot__index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+}
+/* DEPLOYMENT_SERVER_SLOT_V1_END */
+
+
+/* SERVER_SLOT_VIDEO_PATCH_V1 */
+.deployment-slot__media--video {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.deployment-slot__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.deployment-slot__media--video .deployment-slot__index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+}
+
+/* MAELVYR_DEPLOYMENT_WIDE_GALLERY_V1
+ *
+ * Keep section typography aligned to the normal site grid,
+ * but allow the four deployment visuals to use the viewport.
+ */
+
+@media (min-width: 1081px) {
+
+  /*
+   * Retain the existing vertical spacing while removing
+   * the max-width-derived horizontal inset from the section.
+   */
+  .deployment-strip {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /*
+   * Heading remains aligned with the rest of MAELVYR.
+   */
+  .deployment-strip__head {
+    /* MAELVYR_DEPLOYMENT_HEAD_RESPONSIVE_V1
+       Main is already centered; avoid a second viewport offset. */
+    padding-inline: var(--page-pad);
+  }
+
+  .deployment-strip__head h2 {
+    white-space: nowrap;
+  }
+
+  /*
+   * Hardware gallery becomes nearly full-width.
+   * Small edge gutters preserve the architectural framing.
+   */
+  .deployment-strip__grid {
+    width: auto;
+
+    margin-left:
+      clamp(20px, 2vw, 36px);
+
+    margin-right:
+      clamp(20px, 2vw, 36px);
+  }
+
+  /*
+   * Keep all four tiles equal and allow their visual area
+   * to grow naturally with viewport width.
+   */
+  .deployment-slot {
+    min-width: 0;
+  }
+
+  .deployment-slot__media {
+    width: 100%;
+  }
+}
+
+/* MAELVYR_DEPLOYMENT_WIDE_GALLERY_V1_END */

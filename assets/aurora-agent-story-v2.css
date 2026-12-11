@@ -1,0 +1,53 @@
+/* Editorial NORA product explanation; agent-centered product explanation. */
+.au-agent-story .au-product-intro__lead{align-items:start}
+.au-agent-story .au-agent-capabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(42px,6vw,88px);border-top:1px solid #303030}
+.au-agent-story .au-agent-capabilities article{min-width:0;padding:30px clamp(18px,2vw,32px) 34px;border-bottom:1px solid #303030;border-right:1px solid #303030}
+.au-agent-story .au-agent-capabilities article:nth-child(3n+1){padding-left:0}
+.au-agent-story .au-agent-capabilities article:nth-child(3n){border-right:0;padding-right:0}
+.au-agent-story .au-agent-capabilities span,.au-agent-story .au-agent-kicker{display:block;font-size:10px;letter-spacing:.15em;line-height:1.6;color:#aaa;text-transform:uppercase}
+.au-agent-story .au-agent-capabilities h3{margin:17px 0 12px;font-size:clamp(20px,1.65vw,27px);line-height:1.18;letter-spacing:-.03em;font-weight:500;color:#f0f0f0}
+.au-agent-story .au-agent-capabilities p,.au-agent-story .au-agent-example p,.au-agent-story .au-agent-authority p{margin:0;font-size:clamp(14px,1.02vw,16px);line-height:1.7;color:#bcbcbc;max-width:55ch}
+.au-agent-story .au-agent-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);padding:clamp(40px,5vw,78px) 0;border-bottom:1px solid #303030}
+.au-agent-story .au-agent-example__lead h3{font-size:clamp(29px,3.1vw,48px);letter-spacing:-.045em;line-height:1.12;font-weight:500;margin:20px 0;max-width:18ch;color:#eee}
+.au-agent-story .au-agent-example__steps{list-style:none;padding:0;margin:0}
+.au-agent-story .au-agent-example__steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;border-bottom:1px solid #303030;padding:18px 0}
+.au-agent-story .au-agent-example__steps li:first-child{padding-top:0}
+.au-agent-story .au-agent-example__steps li:last-child{border-bottom:0;padding-bottom:0}
+.au-agent-story .au-agent-step-number{font-size:11px;font-variant-numeric:tabular-nums;color:#999;padding-top:4px}
+.au-agent-story .au-agent-example__steps h4{font-size:17px;line-height:1.3;font-weight:500;color:#eee;margin:0 0 6px}
+.au-agent-story .au-agent-authority{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,100px);padding:clamp(32px,4vw,56px) 0;border-bottom:1px solid #303030;align-items:start}
+.au-agent-story .au-agent-authority h3{font-size:clamp(24px,2.5vw,39px);line-height:1.15;letter-spacing:-.035em;font-weight:500;margin:0;color:#eee}
+.au-agent-story .au-product-intro__status{max-width:100ch;margin-top:24px}
+@media(max-width:849px){.au-agent-story .au-agent-capabilities{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.au-agent-story .au-agent-capabilities article:nth-child(n){padding:25px 18px;border-right:1px solid #303030}.au-agent-story .au-agent-capabilities article:nth-child(2n+1){padding-left:0}.au-agent-story .au-agent-capabilities article:nth-child(2n){padding-right:0;border-right:0}.au-agent-story .au-agent-example,.au-agent-story .au-agent-authority{grid-template-columns:minmax(0,1fr);gap:30px}}
+@media(max-width:540px){.au-agent-story .au-agent-capabilities{grid-template-columns:minmax(0,1fr)}.au-agent-story .au-agent-capabilities article:nth-child(n){padding:24px 0;border-right:0}.au-agent-story .au-agent-example__steps li{grid-template-columns:24px minmax(0,1fr);gap:8px}}
+
+/* NORA is a stationary product illustration, not an overlay or a roaming mascot. */
+.au-agent-story .au-nora-lead{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:clamp(36px,6vw,96px)}
+.au-agent-story .au-nora-copy{min-width:0}
+.au-agent-story .au-nora-copy h2{text-wrap:initial;max-width:15ch;font-size:clamp(38px,4.3vw,70px)}
+.au-agent-story .au-nora-copy>p{margin-top:28px;max-width:46ch}
+.au-agent-story .au-nora-identity{margin:0;min-width:0;border:1px solid #333;background:#080808;padding:clamp(16px,2vw,28px);color:#ddd;overflow:hidden}
+.au-nora-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:9px;line-height:1.5;letter-spacing:.14em;color:#aaa}
+.au-nora-top span:last-child{color:#888}
+.au-nora-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,.28fr);align-items:center;gap:clamp(10px,2vw,26px);min-height:180px;padding:22px 4px 16px;position:relative}
+.au-nora-character{min-width:0;display:grid;place-items:center;max-width:330px;width:100%;justify-self:center}
+.au-nora-character svg{display:block;width:100%;height:auto;aspect-ratio:300/222;overflow:visible}
+.au-nora-evidence{color:#a1a1a1;display:grid;gap:10px;justify-items:center;text-align:center;min-width:0;transition:color .3s ease}
+.au-nora-evidence svg{width:min(100%,56px);height:auto;display:block}
+.au-nora-object-label{font-size:8px;line-height:1.5;letter-spacing:.1em;overflow-wrap:normal}
+.au-nora-evidence-check{opacity:0}
+.au-nora-identity[data-stage="2"] .au-nora-evidence-check{opacity:1}
+.au-nora-identity[data-stage="2"] .au-nora-evidence-lines{opacity:.3}
+.au-nora-identity[data-stage="1"] .au-nora-evidence{color:#eee}
+.au-agent-story .au-nora-identity figcaption{display:grid;gap:8px;padding:18px 0 16px;border-top:1px solid #303030;min-height:100px}
+.au-agent-story .au-nora-state{font-size:10px;letter-spacing:.16em;color:#ddd}
+.au-agent-story .au-nora-identity .au-nora-description{font-size:14px;line-height:1.55;color:#bcbcbc;max-width:100%;margin:0}
+.au-nora-controls[hidden]{display:none!important}
+.au-nora-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #333}
+.au-nora-controls button{background:transparent;color:#aaa;font:inherit;font-size:12px;line-height:1.4;padding:11px 3px;border:0;border-right:1px solid #333;cursor:pointer;min-width:0}
+.au-nora-controls button:last-child{border-right:0}
+.au-nora-controls button[aria-pressed="true"]{background:#e5e5e5;color:#0a0a0a}
+.au-nora-controls button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media(max-width:849px){.au-agent-story .au-nora-lead{grid-template-columns:minmax(0,1fr);gap:32px}.au-agent-story .au-nora-identity{width:100%;max-width:620px}.au-nora-character{max-width:280px}}
+@media(max-width:420px){.au-nora-stage{min-height:140px;gap:8px;grid-template-columns:minmax(0,1fr) 58px}.au-nora-top{gap:4px}.au-nora-top span{width:100%}.au-nora-controls button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.au-nora-evidence{transition:none}}

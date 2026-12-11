@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <meta name="theme-color" content="#050505" />
+ <meta name="description" content="Use Aurora alongside an existing EDR and SIEM stack, deploy full Aurora, or operate in a hybrid model." />
+ <meta property="og:title" content="Aurora autonomous security triage" />
+ <meta property="og:description" content="Preserve evidence. Investigate autonomously. Respond under policy. Verify the actual after-state." />
+ <meta property="og:type" content="website" />
+ <meta property="og:site_name" content="AURORA" />
+ <meta name="twitter:card" content="summary" />
+ <meta name="twitter:title" content="Aurora autonomous security triage" />
+ <meta name="twitter:description" content="Autonomous security triage for physical AI, Linux servers, and edge devices." />
+ <title>Aurora Integration AURORA</title>
+ <link rel="stylesheet" href="assets/styles.css" />
+ <link rel="stylesheet" href="assets/aurora-integration-visual-v1.css" />
+</head>
+<body class="au-integration-page">
+ <a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+ <a class="brand" href="index.html" aria-label="AURORA home">
+ <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ <span class="brand-word">AURORA</span>
+ </a>
+ <nav class="nav" aria-label="Primary navigation">
+ <a href="system.html">System</a>
+ <a href="integration.html" aria-current="page">Integration</a>
+ <a href="verification.html">Verification</a>
+ <a href="environments.html">Environments</a>
+ <a href="pilot.html">Pilot</a>
+ </nav>
+ <a class="header-cta" href="pilot.html">Request a pilot</a>
+ <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">
+ <span></span><span></span>
+ </button>
+ </header>
+
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+ <a href="system.html">System</a>
+ <a href="integration.html" aria-current="page">Integration</a>
+ <a href="verification.html">Verification</a>
+ <a href="environments.html">Environments</a>
+ <a href="pilot.html">Request a pilot</a>
+ </nav>
+
+ <main id="main-content" tabindex="-1">
+
+ <section class="subpage-hero">
+ <div class="subpage-hero-inner">
+ <p class="eyebrow">AURORA / INTEGRATION</p>
+ <h1>Add Aurora where the environment gets harder.</h1>
+ <p class="subpage-lede">Keep existing security infrastructure where it already works. Add specialist evidence, autonomous investigation, governed response, and verification where supported.</p>
+ </div>
+ </section>
+
+<section class="stack section-grid" id="stack" aria-labelledby="stack-title">
+ <div class="section-index">01 / INTEGRATION</div>
+ <div class="section-body">
+ <div class="section-heading split-heading">
+ <div>
+ <p class="kicker">KEEP YOUR CURRENT SECURITY STACK</p>
+ <h2 id="stack-title">Add Aurora where the environment gets harder.</h2>
+ </div>
+ <p>Keep your existing EDR. Aurora can normalize existing signals, add specialist evidence, and govern response and verification where an integration supports it.</p>
+ </div>
+
+ <div class="intv1-explorer" hidden>
+ <div class="intv1-selector" role="group" aria-label="Deployment model">
+  <button type="button" class="intv1-mode" data-mode="existing" aria-pressed="true"><span class="intv1-number">01</span><span><strong>Existing stack</strong><small>Keep your infrastructure</small></span><span class="intv1-arrow" aria-hidden="true">↗</span></button>
+  <button type="button" class="intv1-mode" data-mode="full" aria-pressed="false"><span class="intv1-number">02</span><span><strong>Full Aurora</strong><small>Native deployment</small></span><span class="intv1-arrow" aria-hidden="true">↗</span></button>
+  <button type="button" class="intv1-mode" data-mode="hybrid" aria-pressed="false"><span class="intv1-number">03</span><span><strong>Hybrid</strong><small>Complementary coverage</small></span><span class="intv1-arrow" aria-hidden="true">↗</span></button>
+ </div>
+ <div class="intv1-schematic">
+  <div class="intv1-top"><span>Deployment architecture / <span data-int-mode-number>01</span></span><button class="intv1-motion" type="button" aria-pressed="false">Pause motion</button></div>
+  <h3 class="intv1-title" data-int-title></h3>
+  <p class="intv1-intro" data-int-intro></p>
+  <div class="intv1-graph" data-mode="existing" role="group" aria-label="Illustrative architecture components"></div>
+  <div class="intv1-detail" aria-live="polite" aria-atomic="true">
+   <div><p class="intv1-detail-kicker" data-int-detail-kicker></p><h3 data-int-detail-title></h3></div>
+   <p data-int-detail-copy></p>
+  </div>
+ </div>
+ <div class="intv1-footer"><span>Illustrative architecture. Select a component to inspect its role.</span><a href="system.html">Explore the system →</a></div>
+</div>
+ <div class="stack-modes intv1-original">
+ <article class="stack-mode">
+ <div class="mode-label"><span>01</span><h3>Existing stack</h3></div>
+ <div class="stack-chain" aria-label="Existing EDR or SIEM to Aurora normalization to autonomous investigation to governed response and verification where supported">
+ <span>Existing EDR / SIEM</span><i aria-hidden="true">→</i><span>Aurora normalization</span><i aria-hidden="true">→</i><span>Autonomous investigation</span><i aria-hidden="true">→</i><span>Governed response + verification where supported</span>
+ </div>
+ </article>
+ <article class="stack-mode">
+ <div class="mode-label"><span>02</span><h3>Full Aurora</h3></div>
+ <div class="stack-chain" aria-label="Aurora Endpoint EDR to Control Plane to autonomous triage to Policy to Trust to bounded execution to Independent Verifier">
+ <span>Aurora Endpoint EDR</span><i aria-hidden="true">→</i><span>Control Plane</span><i aria-hidden="true">→</i><span>Autonomous triage</span><i aria-hidden="true">→</i><span>Policy</span><i aria-hidden="true">→</i><span>Trust</span><i aria-hidden="true">→</i><span>Bounded execution</span><i aria-hidden="true">→</i><span>Independent Verifier</span>
+ </div>
+ </article>
+ <article class="stack-mode">
+ <div class="mode-label"><span>03</span><h3>Hybrid</h3></div>
+ <div class="stack-chain hybrid-chain" aria-label="Existing EDR for general host coverage plus Aurora specialist Linux, edge, robot, and ROS2 evidence and response">
+ <span>Existing EDR<br /><small>general host coverage</small></span><i aria-hidden="true">+</i><span>Aurora specialist coverage<br /><small>Linux / edge / robot / ROS2 evidence + response</small></span>
+ </div>
+ </article>
+ </div>
+ </div>
+ </section>
+<section class="final-cta" aria-labelledby="final-title">
+ <p class="kicker">AURORA</p>
+ <h2 id="final-title">Protect the autonomous systems around critical infrastructure and the Linux and edge compute behind them.</h2>
+ <a class="btn primary" href="mailto:hello@maelvyr.com?subject=Aurora%20pilot%20request">Request a pilot <span aria-hidden="true">↗</span></a>
+ </section>
+ </main>
+
+<footer class="site-footer">
+ <div class="footer-main">
+ <div class="footer-intro">
+ <a class="footer-brand" href="index.html" aria-label="AURORA home">
+ <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ <strong>AURORA</strong>
+ </a>
+ <p>Autonomous security for physical AI, Linux, and edge infrastructure.</p>
+ </div>
+
+ <nav class="footer-group" aria-label="Product">
+ <p>Product</p>
+ <a href="system.html">Aurora</a>
+ <a href="system.html">Autonomous Triage</a>
+ <a href="verification.html">Verified Recovery</a>
+ <a href="environments.html#physical-ai">Physical AI / Robotics</a>
+ <a href="integration.html">Existing-stack integration</a>
+ </nav>
+
+ <nav class="footer-group" aria-label="Company and engagement">
+ <p>Company / Engage</p>
+ <a href="pilot.html">Request a pilot</a>
+ <a href="pilot.html">Private-alpha design partners</a>
+ <a href="mailto:hello@maelvyr.com">Contact</a>
+ </nav>
+
+ <nav class="footer-group" aria-label="Legal">
+ <p>Legal</p>
+ <a href="legal/privacy.html">Privacy</a>
+ <a href="legal/terms.html">Terms</a>
+ <a href="legal/security.html">Security</a>
+ <a href="legal/accessibility.html">Accessibility</a>
+ </nav>
+ </div>
+
+ <div class="footer-bottom">
+ <p class="footer-disclaimer">Aurora is currently offered only through private-alpha / pilot engagements. Website descriptions may include planned or developing functionality.</p>
+ <div class="footer-meta">
+ <span>Private alpha</span>
+ <span>© 2026. All rights reserved.</span>
+ <a href="index.html">Top ↑</a>
+ </div>
+ </div>
+ </footer>
+
+ <script src="assets/script.js"></script>
+ <script src="assets/aurora-integration-visual-v1.js"></script>
+</body>
+</html>

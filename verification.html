@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <meta name="theme-color" content="#050505" />
+ <meta name="description" content="Aurora independently verifies the actual after-state instead of treating command execution as proof of recovery." />
+ <meta property="og:title" content="Aurora autonomous security triage" />
+ <meta property="og:description" content="Preserve evidence. Investigate autonomously. Respond under policy. Verify the actual after-state." />
+ <meta property="og:type" content="website" />
+ <meta property="og:site_name" content="AURORA" />
+ <meta name="twitter:card" content="summary" />
+ <meta name="twitter:title" content="Aurora autonomous security triage" />
+ <meta name="twitter:description" content="Autonomous security triage for physical AI, Linux servers, and edge devices." />
+ <title>Verified Recovery Aurora</title>
+ <link rel="stylesheet" href="assets/styles.css" />
+ <link rel="stylesheet" href="assets/aurora-verification-visual-v1.css" />
+</head>
+<body class="au-verification-page">
+ <a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+ <a class="brand" href="index.html" aria-label="AURORA home">
+ <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ <span class="brand-word">AURORA</span>
+ </a>
+ <nav class="nav" aria-label="Primary navigation">
+ <a href="system.html">System</a>
+ <a href="integration.html">Integration</a>
+ <a href="verification.html" aria-current="page">Verification</a>
+ <a href="environments.html">Environments</a>
+ <a href="pilot.html">Pilot</a>
+ </nav>
+ <a class="header-cta" href="pilot.html">Request a pilot</a>
+ <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">
+ <span></span><span></span>
+ </button>
+ </header>
+
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+ <a href="system.html">System</a>
+ <a href="integration.html">Integration</a>
+ <a href="verification.html" aria-current="page">Verification</a>
+ <a href="environments.html">Environments</a>
+ <a href="pilot.html">Request a pilot</a>
+ </nav>
+
+ <main id="main-content" tabindex="-1">
+
+ <section class="subpage-hero">
+ <div class="subpage-hero-inner">
+ <p class="eyebrow">AURORA / VERIFICATION</p>
+ <h1>Command success is not recovery.</h1>
+ <p class="subpage-lede">Execution and verification are separate authorities. Aurora checks the actual condition after response and retriages when the required after-state has not been reached.</p>
+ </div>
+ </section>
+
+<section class="verification section-grid" id="proof" aria-labelledby="proof-title">
+ <div class="section-index">01 / VERIFICATION</div>
+ <div class="section-body">
+ <div class="verification-head">
+ <p class="kicker">PERMANENT ARCHITECTURAL PRINCIPLE</p>
+ <h2 id="proof-title">One command. Two outcomes.</h2>
+ <p>An executor can report that a command ran successfully while the unsafe condition remains. Aurora does not let the executor grade its own work.</p>
+ </div>
+
+ <div class="verv2-demo" data-verification-demo hidden>
+  <div class="verv2-intro"><span class="verv2-label">Illustrative comparison</span><span class="verv2-label">Independent after-state</span></div>
+  <div class="verv2-receipt">
+   <div><span class="verv2-label">Shared execution receipt</span><h3>Restore approved state.</h3></div>
+   <div class="verv2-result"><span class="verv2-label">Command result</span><strong>Success<span aria-hidden="true">.</span></strong></div>
+  </div>
+  <div class="verv2-branches" data-phase="ready">
+   <article class="verv2-case" data-outcome="a">
+    <span class="verv2-label">01 / CASE A</span>
+    <h3>Condition persists.</h3>
+    <div class="verv2-trace" aria-hidden="true">
+     <svg viewBox="0 0 420 114" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <path d="M12 24H408 M12 84H408" stroke="#383838" stroke-dasharray="2 5"/>
+      <path d="M12 24H146" stroke="#ccc" stroke-width="1.5"/>
+      <circle cx="12" cy="24" r="4" fill="#ccc"/>
+      <path d="M146 10V98" stroke="#535350"/>
+      <path class="verv2-unchecked" d="M146 24H408" stroke="#666" stroke-dasharray="3 5"/>
+      <path class="verv2-evidence" pathLength="1" d="M146 24H408" stroke="#d0aaa5" stroke-width="1.5"/>
+      <circle class="verv2-point" cx="408" cy="24" r="4" fill="#d0aaa5"/>
+     </svg>
+    </div>
+    <div class="verv2-trace-labels"><span>Before</span><span>Response</span><span>After</span></div>
+    <dl class="verv2-state"><div><dt>Initial evidence</dt><dd>Unsafe condition present</dd></div><div><dt>Fresh evidence</dt><dd data-observation="a">Not yet checked</dd></div></dl>
+    <div class="verv2-verdict"><span class="verv2-label">Independent verdict</span><h4 data-verdict="a">Unverified</h4><p data-next="a">Await fresh evidence.</p></div>
+   </article>
+   <article class="verv2-case" data-outcome="b">
+    <span class="verv2-label">02 / CASE B</span>
+    <h3>Condition removed.</h3>
+    <div class="verv2-trace" aria-hidden="true">
+     <svg viewBox="0 0 420 114" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <path d="M12 24H408 M12 84H408" stroke="#383838" stroke-dasharray="2 5"/>
+      <path d="M12 24H146" stroke="#ccc" stroke-width="1.5"/>
+      <circle cx="12" cy="24" r="4" fill="#ccc"/>
+      <path d="M146 10V98" stroke="#535350"/>
+      <path class="verv2-unchecked" d="M146 24H408" stroke="#666" stroke-dasharray="3 5"/>
+      <path class="verv2-evidence" pathLength="1" d="M146 24H178V84H408" stroke="#a6c4b1" stroke-width="1.5"/>
+      <circle class="verv2-point" cx="408" cy="84" r="4" fill="#a6c4b1"/>
+     </svg>
+    </div>
+    <div class="verv2-trace-labels"><span>Before</span><span>Response</span><span>After</span></div>
+    <dl class="verv2-state"><div><dt>Initial evidence</dt><dd>Unsafe condition present</dd></div><div><dt>Fresh evidence</dt><dd data-observation="b">Not yet checked</dd></div></dl>
+    <div class="verv2-verdict"><span class="verv2-label">Independent verdict</span><h4 data-verdict="b">Unverified</h4><p data-next="b">Await fresh evidence.</p></div>
+   </article>
+  </div>
+  <div class="verv2-controls">
+   <div class="verv2-buttons"><button class="verv2-run" type="button" data-run>Compare after-states <span aria-hidden="true">↗</span></button><button class="verv2-reset" type="button" data-reset disabled>Reset</button></div>
+   <p data-caption role="status" aria-live="polite">Same command receipt. Two possible results.</p>
+  </div>
+  <p class="verv2-note">Illustrative state transitions, not measured telemetry. No commands are executed.</p>
+ </div>
+
+ <div class="verification-cases" aria-label="Illustrative verification logic">
+ <article class="verification-case not-recovered">
+ <div class="case-head"><span>CASE A / ILLUSTRATIVE LOGIC</span><b>INDEPENDENT CHECK</b></div>
+ <dl>
+ <div><dt>ACTION</dt><dd>restore approved state</dd></div>
+ <div><dt>COMMAND RESULT</dt><dd>SUCCESS</dd></div>
+ <div class="semantic-state"><dt>VERIFIER</dt><dd>unsafe condition still present</dd></div>
+ <div class="final-state"><dt>FINAL STATE</dt><dd>NOT RECOVERED</dd></div>
+ </dl>
+ </article>
+ <article class="verification-case recovered">
+ <div class="case-head"><span>CASE B / ILLUSTRATIVE LOGIC</span><b>INDEPENDENT CHECK</b></div>
+ <dl>
+ <div><dt>ACTION</dt><dd>restore approved state</dd></div>
+ <div><dt>COMMAND RESULT</dt><dd>SUCCESS</dd></div>
+ <div class="semantic-state"><dt>VERIFIER</dt><dd>unsafe condition removed</dd></div>
+ <div class="final-state"><dt>FINAL STATE</dt><dd>RECOVERED</dd></div>
+ </dl>
+ </article>
+ </div>
+
+ <p class="retriage-note"><span>VERIFY</span> If the after-state does not match the required condition, Aurora retriages and records the result rather than declaring recovery.</p>
+ </div>
+ </section>
+<section class="final-cta" aria-labelledby="final-title">
+ <p class="kicker">AURORA</p>
+ <h2 id="final-title">Protect the autonomous systems around critical infrastructure and the Linux and edge compute behind them.</h2>
+ <a class="btn primary" href="mailto:hello@maelvyr.com?subject=Aurora%20pilot%20request">Request a pilot <span aria-hidden="true">↗</span></a>
+ </section>
+ </main>
+
+<footer class="site-footer">
+ <div class="footer-main">
+ <div class="footer-intro">
+ <a class="footer-brand" href="index.html" aria-label="AURORA home">
+ <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ <strong>AURORA</strong>
+ </a>
+ <p>Autonomous security for physical AI, Linux, and edge infrastructure.</p>
+ </div>
+
+ <nav class="footer-group" aria-label="Product">
+ <p>Product</p>
+ <a href="system.html">Aurora</a>
+ <a href="system.html">Autonomous Triage</a>
+ <a href="verification.html">Verified Recovery</a>
+ <a href="environments.html#physical-ai">Physical AI / Robotics</a>
+ <a href="integration.html">Existing-stack integration</a>
+ </nav>
+
+ <nav class="footer-group" aria-label="Company and engagement">
+ <p>Company / Engage</p>
+ <a href="pilot.html">Request a pilot</a>
+ <a href="pilot.html">Private-alpha design partners</a>
+ <a href="mailto:hello@maelvyr.com">Contact</a>
+ </nav>
+
+ <nav class="footer-group" aria-label="Legal">
+ <p>Legal</p>
+ <a href="legal/privacy.html">Privacy</a>
+ <a href="legal/terms.html">Terms</a>
+ <a href="legal/security.html">Security</a>
+ <a href="legal/accessibility.html">Accessibility</a>
+ </nav>
+ </div>
+
+ <div class="footer-bottom">
+ <p class="footer-disclaimer">Aurora is currently offered only through private-alpha / pilot engagements. Website descriptions may include planned or developing functionality.</p>
+ <div class="footer-meta">
+ <span>Private alpha</span>
+ <span>© 2026. All rights reserved.</span>
+ <a href="index.html">Top ↑</a>
+ </div>
+ </div>
+ </footer>
+
+ <script src="assets/script.js"></script>
+ <script src="assets/aurora-verification-visual-v1.js"></script>
+</body>
+</html>
