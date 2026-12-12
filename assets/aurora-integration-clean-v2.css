@@ -1,0 +1,33 @@
+.au-integration-page .intv1-schematic {
+  background: #050505;
+  background-image: none;
+  border-radius: 12px;
+}
+
+.au-integration-page .intv1-schematic::before {
+  content: none;
+  display: none;
+}
+
+.au-integration-page .intv1-selector {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.au-integration-page .intv1-mode {
+  border-radius: 8px;
+}
+
+.au-integration-page .intv1-node {
+  border-radius: 12px;
+}
+
+.au-integration-page .intv1-node::before,
+.au-integration-page .intv1-node::after {
+  content: none;
+  display: none;
+}
+
+.au-integration-page .intv1-motion {
+  border-radius: 7px;
+}
