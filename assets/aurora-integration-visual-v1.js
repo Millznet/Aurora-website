@@ -21,13 +21,13 @@
   specialist:'<rect x="6" y="6" width="12" height="12"/><rect x="9" y="9" width="6" height="6"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/>'
  };
  const models={
-  existing:{number:'01',title:'Keep the stack that already works.',intro:'Existing EDR and SIEM signals feed Aurora normalization and autonomous investigation, with governed response and verification where the integration supports them.',nodes:[
+  existing:{number:'01',title:'Keep the stack that already works.',intro:'Supported signals from existing EDR and SIEM tools feed Aurora’s evidence processing and automated investigation. Response and verification depend on the integration.',nodes:[
    ['Existing EDR / SIEM','Existing signals','stack','Your existing security infrastructure remains the source of its supported signals. Aurora is added alongside it rather than requiring wholesale replacement.'],
    ['Aurora normalization','Normalize evidence','normalize','Aurora normalizes supported existing signals and can add specialist evidence for the protected environment.'],
-   ['Autonomous investigation','Develop the case','graph','The agent gathers and correlates relevant evidence to develop an evidence-grounded case. Investigation does not by itself grant execution authority.'],
+   ['Autonomous investigation','Develop the case','graph','The agent correlates relevant evidence to build a case. A separate policy layer controls response permissions.'],
    ['Governed response + verification','Where supported','verify','Response and independent verification depend on the capabilities of the integration and the configured authority boundaries.']
   ]},
-  full:{number:'02',title:'A native, governed response path.',intro:'From Aurora Endpoint EDR through Control Plane and autonomous triage to deterministic Policy, Trust, bounded execution and independent verification.',nodes:[
+  full:{number:'02',title:'A native, governed response path.',intro:'Aurora’s native stack connects endpoint evidence and investigation to deterministic policy, signed execution and independent verification.',nodes:[
    ['Aurora Endpoint EDR','Endpoint evidence','endpoint','The native endpoint supplies evidence from the protected device or system.'],
    ['Control Plane','Case and evidence','plane','The Control Plane coordinates the case record and records evidence, decisions and after-state.'],
    ['Autonomous triage','Investigate + initiate','graph','The agent investigates the case and initiates a typed response path; it does not hold the policy authority.'],

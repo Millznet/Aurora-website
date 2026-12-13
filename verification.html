@@ -51,7 +51,7 @@
  <div class="subpage-hero-inner">
  <p class="eyebrow">AURORA / VERIFICATION</p>
  <h1>Command success is not recovery.</h1>
- <p class="subpage-lede">Execution and verification are separate authorities. Aurora checks the actual condition after response and retriages when the required after-state has not been reached.</p>
+ <p class="subpage-lede">A defensive action can report success without resolving the problem. Aurora separates execution from verification and checks the system again to determine whether recovery occurred.</p>
  </div>
  </section>
 
@@ -59,21 +59,21 @@
  <div class="section-index">01 / VERIFICATION</div>
  <div class="section-body">
  <div class="verification-head">
- <p class="kicker">PERMANENT ARCHITECTURAL PRINCIPLE</p>
+ <p class="kicker">INDEPENDENT VERIFICATION</p>
  <h2 id="proof-title">One command. Two outcomes.</h2>
- <p>An executor can report that a command ran successfully while the unsafe condition remains. Aurora does not let the executor grade its own work.</p>
+ <p>A suspicious process is running on a server. A defensive action attempts to stop it and reports success in both cases below. Only an independent check can confirm whether the process actually stopped.</p>
  </div>
 
  <div class="verv2-demo" data-verification-demo hidden>
   <div class="verv2-intro"><span class="verv2-label">Illustrative comparison</span><span class="verv2-label">Independent after-state</span></div>
   <div class="verv2-receipt">
-   <div><span class="verv2-label">Shared execution receipt</span><h3>Restore approved state.</h3></div>
+   <div><span class="verv2-label">Shared execution receipt</span><h3>Stop suspicious process.</h3></div>
    <div class="verv2-result"><span class="verv2-label">Command result</span><strong>Success<span aria-hidden="true">.</span></strong></div>
   </div>
   <div class="verv2-branches" data-phase="ready">
    <article class="verv2-case" data-outcome="a">
     <span class="verv2-label">01 / CASE A</span>
-    <h3>Condition persists.</h3>
+    <h3>Process still running.</h3>
     <div class="verv2-trace" aria-hidden="true">
      <svg viewBox="0 0 420 114" xmlns="http://www.w3.org/2000/svg" fill="none">
       <path d="M12 24H408 M12 84H408" stroke="#383838" stroke-dasharray="2 5"/>
@@ -86,12 +86,12 @@
      </svg>
     </div>
     <div class="verv2-trace-labels"><span>Before</span><span>Response</span><span>After</span></div>
-    <dl class="verv2-state"><div><dt>Initial evidence</dt><dd>Unsafe condition present</dd></div><div><dt>Fresh evidence</dt><dd data-observation="a">Not yet checked</dd></div></dl>
-    <div class="verv2-verdict"><span class="verv2-label">Independent verdict</span><h4 data-verdict="a">Unverified</h4><p data-next="a">Await fresh evidence.</p></div>
+    <dl class="verv2-state"><div><dt>Initial evidence</dt><dd>Suspicious process running</dd></div><div><dt>Fresh evidence</dt><dd data-observation="a">Not yet checked</dd></div></dl>
+    <div class="verv2-verdict"><span class="verv2-label">Independent verdict</span><h4 data-verdict="a">Unverified</h4><p data-next="a">Await independent check.</p></div>
    </article>
    <article class="verv2-case" data-outcome="b">
     <span class="verv2-label">02 / CASE B</span>
-    <h3>Condition removed.</h3>
+    <h3>Process stopped.</h3>
     <div class="verv2-trace" aria-hidden="true">
      <svg viewBox="0 0 420 114" xmlns="http://www.w3.org/2000/svg" fill="none">
       <path d="M12 24H408 M12 84H408" stroke="#383838" stroke-dasharray="2 5"/>
@@ -104,13 +104,13 @@
      </svg>
     </div>
     <div class="verv2-trace-labels"><span>Before</span><span>Response</span><span>After</span></div>
-    <dl class="verv2-state"><div><dt>Initial evidence</dt><dd>Unsafe condition present</dd></div><div><dt>Fresh evidence</dt><dd data-observation="b">Not yet checked</dd></div></dl>
-    <div class="verv2-verdict"><span class="verv2-label">Independent verdict</span><h4 data-verdict="b">Unverified</h4><p data-next="b">Await fresh evidence.</p></div>
+    <dl class="verv2-state"><div><dt>Initial evidence</dt><dd>Suspicious process running</dd></div><div><dt>Fresh evidence</dt><dd data-observation="b">Not yet checked</dd></div></dl>
+    <div class="verv2-verdict"><span class="verv2-label">Independent verdict</span><h4 data-verdict="b">Unverified</h4><p data-next="b">Await independent check.</p></div>
    </article>
   </div>
   <div class="verv2-controls">
-   <div class="verv2-buttons"><button class="verv2-run" type="button" data-run>Compare after-states <span aria-hidden="true">↗</span></button><button class="verv2-reset" type="button" data-reset disabled>Reset</button></div>
-   <p data-caption role="status" aria-live="polite">Same command receipt. Two possible results.</p>
+   <div class="verv2-buttons"><button class="verv2-run" type="button" data-run>Check both outcomes <span aria-hidden="true">↗</span></button><button class="verv2-reset" type="button" data-reset disabled>Reset</button></div>
+   <p data-caption role="status" aria-live="polite">Same success message. Two possible outcomes.</p>
   </div>
   <p class="verv2-note">Illustrative state transitions, not measured telemetry. No commands are executed.</p>
  </div>
@@ -119,24 +119,24 @@
  <article class="verification-case not-recovered">
  <div class="case-head"><span>CASE A / ILLUSTRATIVE LOGIC</span><b>INDEPENDENT CHECK</b></div>
  <dl>
- <div><dt>ACTION</dt><dd>restore approved state</dd></div>
+ <div><dt>ACTION</dt><dd>stop suspicious process</dd></div>
  <div><dt>COMMAND RESULT</dt><dd>SUCCESS</dd></div>
- <div class="semantic-state"><dt>VERIFIER</dt><dd>unsafe condition still present</dd></div>
+ <div class="semantic-state"><dt>VERIFIER</dt><dd>suspicious process still running</dd></div>
  <div class="final-state"><dt>FINAL STATE</dt><dd>NOT RECOVERED</dd></div>
  </dl>
  </article>
  <article class="verification-case recovered">
  <div class="case-head"><span>CASE B / ILLUSTRATIVE LOGIC</span><b>INDEPENDENT CHECK</b></div>
  <dl>
- <div><dt>ACTION</dt><dd>restore approved state</dd></div>
+ <div><dt>ACTION</dt><dd>stop suspicious process</dd></div>
  <div><dt>COMMAND RESULT</dt><dd>SUCCESS</dd></div>
- <div class="semantic-state"><dt>VERIFIER</dt><dd>unsafe condition removed</dd></div>
+ <div class="semantic-state"><dt>VERIFIER</dt><dd>suspicious process stopped; required checks passed</dd></div>
  <div class="final-state"><dt>FINAL STATE</dt><dd>RECOVERED</dd></div>
  </dl>
  </article>
  </div>
 
- <p class="retriage-note"><span>VERIFY</span> If the after-state does not match the required condition, Aurora retriages and records the result rather than declaring recovery.</p>
+ <p class="retriage-note"><span>VERIFY</span> If the problem remains, Aurora continues investigation (retriage) and records the result rather than declaring recovery. Recovery also requires the applicable service and safety checks to pass.</p>
  </div>
  </section>
 <section class="final-cta" aria-labelledby="final-title">
